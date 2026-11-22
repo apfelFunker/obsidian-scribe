@@ -1,23 +1,22 @@
-<h1>
-  <img alt="Scribe" src="./docs/assets/scribe-mark.png" width="72" valign="middle">
-  &nbsp;Scribe
-</h1>
+# Scribe
+
+Scribe is an Obsidian desktop plugin for editable drawings on images and empty surfaces.
+
+## Overview
+
+<img alt="Scribe" src="./docs/assets/scribe-mark.png" width="72">
 
 Scribe lets you draw on the images in your notes, and on empty sheets where there is no image at all. It puts a pen next to Obsidian's own image buttons: click it, and the picture opens for freehand strokes, lines, arrows, boxes, ellipses and text.
 
-Everything you draw stays editable. Come back a week later and move the arrow, recolour the circle, or take it all off again — the picture you started from is still underneath.
+Everything you draw stays editable. Come back a week later and move the arrow, recolour the circle, or take it all off again; the picture you started from is still underneath.
 
 ![Scribe's editor over a transparent sheet: the toolbar with tools, colours and widths, and a circle, an arrow, a box and a freehand line drawn in red](./docs/assets/hero.png)
 
-## Get started
+## Requirements
 
-### Requirements
+Obsidian 1.13 or newer on desktop, as specified in `manifest.json`. Building requires Node.js and npm.
 
-Scribe runs on **Obsidian 1.13 or newer**, on the **desktop app**. It sits in Obsidian's own image action bar and writes to image files, which the mobile apps do not allow in the same way.
-
-### Install
-
-Scribe is not in the community plugin list yet.
+## Installation
 
 With [BRAT](https://github.com/TfTHacker/obsidian42-brat), which keeps it up to date: add `apfelFunker/obsidian-scribe` under *BRAT → Add beta plugin*.
 
@@ -26,6 +25,18 @@ By hand:
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/apfelFunker/obsidian-scribe/releases/latest).
 2. Put them in `<your vault>/.obsidian/plugins/scribe/`.
 3. Turn on **Scribe** in *Settings → Community plugins*.
+
+### Build from source
+
+```bash
+npm ci
+npm test
+npm run build
+```
+
+Copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/scribe/`, then enable Scribe in Community plugins.
+
+## Usage
 
 ### Draw on your first image
 
@@ -37,13 +48,13 @@ Hover an image in a note and click the pen in the buttons that appear. Draw, the
 
 ### Draw where there is no image
 
-Press `Cmd/Ctrl + Ctrl + M`. An empty, transparent 16:9 sheet lands at your cursor. Drag its corner into the shape you want — while the sheet is empty, width and height move freely — then open it with the pen and draw.
+Press `Cmd/Ctrl + Ctrl + M`. An empty, transparent 16:9 sheet lands at your cursor. Drag its corner into the shape you want; while the sheet is empty, width and height move freely, then open it with the pen and draw.
 
 ![An empty sheet in a note, outlined, with its corner for resizing](./docs/assets/empty-sheet.png)
 
 ![A sheet with a hand-drawn plan: three boxes joined by arrows, a tick and a note](./docs/assets/sketch-on-sheet.png)
 
-## What you can do
+### Drawing tools
 
 **Reach the pen from anywhere an image is shown.** In the image action bar next to *Zoom in*, on images in reading view, and in Obsidian's image viewer.
 
@@ -63,7 +74,7 @@ Press `Cmd/Ctrl + Ctrl + M`. An empty, transparent 16:9 sheet lands at your curs
 | --- | --- |
 | Draw on an image | The pen: in the image's action bar, in reading view, or in the image viewer |
 | New empty sheet | `Cmd/Ctrl + Ctrl + M`, or the command *Insert drawing surface* |
-| Resize a sheet | Drag its corner — free while empty, proportional once drawn on |
+| Resize a sheet | Drag its corner; free while empty, proportional once drawn on |
 | Tools | <kbd>V</kbd> select · <kbd>P</kbd> pen · <kbd>L</kbd> line · <kbd>A</kbd> arrow · <kbd>R</kbd> rectangle · <kbd>O</kbd> ellipse · <kbd>T</kbd> text |
 | Undo / redo | `Cmd/Ctrl + Z` · `Cmd/Ctrl + Shift + Z` |
 | Delete selection | <kbd>Backspace</kbd> |
@@ -71,33 +82,28 @@ Press `Cmd/Ctrl + Ctrl + M`. An empty, transparent 16:9 sheet lands at your curs
 
 The hotkey is free to change in *Settings → Hotkeys*.
 
-## Where your drawings live
+### Storage
 
-A drawing is written into the image itself, in two private PNG chunks: `skDt` holds the editable elements, `skOr` holds the original picture. What comes out is an ordinary PNG — it shows the drawing everywhere: in Obsidian, in Finder, on the web, in an export. Nothing is stored beside your vault, and nothing breaks if the plugin is gone. Remove every element and save, and the original picture is back.
+A drawing is written into the image itself, in two private PNG chunks: `skDt` holds the editable elements, `skOr` holds the original picture. What comes out is an ordinary PNG; it shows the drawing everywhere: in Obsidian, in Finder, on the web, in an export. Nothing is stored beside your vault, and nothing breaks if the plugin is gone. Remove every element and save, and the original picture is back.
 
 ![Left: the original chart, kept inside the file. Right: the same file with the drawing on top](./docs/assets/original-kept.png)
 
 Images that are not PNG become PNG on the first save, and Obsidian updates the links for you.
 
-Scribe writes only to the image you draw on, and only when you press *Done*.
+Scribe saves changes to the selected image when you press *Done* or dismiss the editor. *Cancel* discards changes.
 
-## Building it yourself
+## Documentation
 
-```bash
-npm install
-npm test          # unit tests
-npx tsc --noEmit  # type check
-node esbuild.config.mjs production
-```
-
-Then copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/scribe/`.
+- [Changelog](CHANGELOG.md)
+- [Plugin manifest](manifest.json)
+- [Drawing storage](src/SketchStore.ts)
 
 ## Contributing
 
 Bug reports and ideas are welcome in the [issues](https://github.com/apfelFunker/obsidian-scribe/issues). If you send a pull request, please keep the tests green: every behaviour in `src/` that can be tested without Obsidian has a test in `tests/unit/`.
 
-## Licence
+## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
-Scribe is a community plugin. It is not made or endorsed by the Obsidian team, and the app icon in the mark above is theirs.
+Scribe is a community plugin. It is not made or endorsed by the Obsidian team. The Obsidian app icon used in the project artwork belongs to Obsidian.
