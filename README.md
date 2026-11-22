@@ -1,5 +1,5 @@
 <h1>
-  <img alt="Scribe logo" src="./docs/assets/scribe-mark.png" width="70" valign="middle">
+  <img alt="Scribe logo" src="./docs/assets/obsidian-scribe-icon.png" width="70" valign="middle">
   &nbsp;Scribe
 </h1>
 
