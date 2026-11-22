@@ -1,22 +1,23 @@
-# Scribe
+<h1>
+  <img alt="Scribe logo" src="./docs/assets/scribe-mark.png" width="70" valign="middle">
+  &nbsp;Scribe
+</h1>
 
 Scribe is an Obsidian desktop plugin for editable drawings on images and empty surfaces.
-
-## Overview
-
-<img alt="Scribe" src="./docs/assets/scribe-mark.png" width="72">
 
 Scribe lets you draw on the images in your notes, and on empty sheets where there is no image at all. It puts a pen next to Obsidian's own image buttons: click it, and the picture opens for freehand strokes, lines, arrows, boxes, ellipses and text.
 
 Everything you draw stays editable. Come back a week later and move the arrow, recolour the circle, or take it all off again; the picture you started from is still underneath.
 
-![Scribe's editor over a transparent sheet: the toolbar with tools, colours and widths, and a circle, an arrow, a box and a freehand line drawn in red](./docs/assets/hero.png)
+<img src="./docs/assets/hero.png" width="830" alt="Scribe's editor over a transparent sheet: the toolbar with tools, colours and widths, and a circle, an arrow, a box and a freehand line drawn in red">
 
-## Requirements
+## Get started
+
+### Requirements
 
 Obsidian 1.13 or newer on desktop, as specified in `manifest.json`. Building requires Node.js and npm.
 
-## Installation
+### Installation
 
 With [BRAT](https://github.com/TfTHacker/obsidian42-brat), which keeps it up to date: add `apfelFunker/obsidian-scribe` under *BRAT → Add beta plugin*.
 
@@ -26,7 +27,7 @@ By hand:
 2. Put them in `<your vault>/.obsidian/plugins/scribe/`.
 3. Turn on **Scribe** in *Settings → Community plugins*.
 
-### Build from source
+##### Build from source
 
 ```bash
 npm ci
@@ -92,7 +93,7 @@ Images that are not PNG become PNG on the first save, and Obsidian updates the l
 
 Scribe saves changes to the selected image when you press *Done* or dismiss the editor. *Cancel* discards changes.
 
-## Documentation
+## Next steps
 
 - [Changelog](CHANGELOG.md)
 - [Plugin manifest](manifest.json)
